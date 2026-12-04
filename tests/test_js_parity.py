@@ -3,9 +3,12 @@
 import json
 import subprocess
 from datetime import date
+from pathlib import Path
 
 from pipeline.engine import Study, run_study
 from pipeline.series import Calendars, Series
+
+ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_browser_engine_matches_python_counts_and_mean():
@@ -56,7 +59,7 @@ process.stdout.write(JSON.stringify({
         text=True,
         capture_output=True,
         check=True,
-        cwd="/workspace",
+        cwd=ROOT,
     )
     js = json.loads(proc.stdout)
     assert js["dates"] == [d.isoformat() for d in py.anchors]
@@ -70,7 +73,7 @@ const engine = require("./static/engine.js");
 const w = engine.welch([10,11,12,13,14],[0,1,2,3,4]);
 process.stdout.write(JSON.stringify(w));
 """
-    proc = subprocess.run(["node", "-e", script], text=True, capture_output=True, check=True, cwd="/workspace")
+    proc = subprocess.run(["node", "-e", script], text=True, capture_output=True, check=True, cwd=ROOT)
     js = json.loads(proc.stdout)
     from pipeline.stats import welch_ttest
     py = welch_ttest([10, 11, 12, 13, 14], [0, 1, 2, 3, 4])
