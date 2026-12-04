@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap">
+  <h1>Build a question</h1>
+  <p class="lede">The filter runs in your browser on the same public share prices as the rest of the site. Nothing is sent to a server. Conditions combine with AND. The baseline is every session between the first match and the last match, using the same window.</p>
+  <form id="builder-form">
+    <div class="hp" aria-hidden="true">
+      <label for="company_website">Company website</label>
+      <input id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="builder-grid">
+      <label>Instrument
+        <select id="instrument">
+          {% for item in instruments %}
+          <option value="{{ item.id }}">{{ item.name }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Window
+        <select id="window">
+          <option value="forward_close">Next session, close to close</option>
+          <option value="forward_gap">Next open gap (needs an open)</option>
+          <option value="forward_intraday">Next session, open to close (needs an open)</option>
+          <option value="forward_week">Next five sessions</option>
+          <option value="event_close">Anchor session, prior close to close</option>
+          <option value="event_intraday">Anchor session, open to close (needs an open)</option>
+          <option value="prior_close">Session before the anchor</option>
+        </select>
+      </label>
+    </div>
+    <label class="check"><input id="monday-next" type="checkbox"> Require the next session to be a Monday</label>
+    <div id="conditions"></div>
+    <p class="builder-actions">
+      <button type="button" class="button button-ghost" id="add-cond">Add condition</button>
+      <button type="submit" class="button">Run the count</button>
+    </p>
+  </form>
+  <p id="timing" class="meta"></p>
+  <div id="builder-results" aria-live="polite"></div>
+</section>
+<script src="/static/engine.js"></script>
+<script src="/static/builder.js"></script>
+{% endblock %}

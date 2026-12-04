@@ -1,0 +1,27 @@
+<p>{{ brand }} is a public notebook of historical market counts. Each page asks one question that can be checked against a price and a calendar, then reports how often that situation occurred and what the fund did. The author and the publisher of the pages is {{ brand }}.</p>
+
+<p>The project started from a plain annoyance. Market conversation is full of sentences that sound like statistics and are actually memories: Mondays bounce after a bad Friday, jobs day is wild, the market drifts higher into a holiday. Some of those sentences are roughly true in a long sample. Some are true only in one decade. Some are true of the average and false of the typical day, because a few crashes pull the mean. The site exists to put a number, a sample size, and a baseline next to the sentence, and to say in ordinary language when the number is too thin to lean on.</p>
+
+<h2>What gets measured</h2>
+<p>A study has four parts. The condition is the situation. It can be a return threshold on the session or on the prior week, a weekday, a streak of down closes, or a date on an official calendar: the Employment Situation, the Consumer Price Index, an FOMC decision, or a full day NYSE holiday, including the session before and the session after. Conditions combine with AND, so "Friday" and "down at least 1 percent" and "the next session is Monday" is one question, not three.</p>
+
+<p>The window is the move being scored. It can be the next session from close to close, the next five sessions, the anchor session itself, or the session before the anchor. Open gaps and open to close moves are defined in the engine, and they are tested, but the public series used here has one price per day, so those windows are not filled with invented opens.</p>
+
+<p>The instrument is a fund, not a guess at an ETF ticker. The baseline is every session in the same years, scored with the same window and with the condition removed. That baseline is what keeps a mildly positive average from being mistaken for a special effect. Ordinary sessions are often mildly positive too.</p>
+
+<h2>How a page is written</h2>
+<p>The numbers are computed by the pipeline from the price file and the calendars. The sentences around them are written from those computed figures: the sign of the average, how it sits against the baseline, whether the mean and the median disagree, how the three periods differ, and which dates were the worst and the best. Two questions do not share one paragraph with the figures swapped, because the paragraph is chosen from the shape of that question's own result. A flat result is published. A noisy result is published with the warning on it. Dropping the awkward rows would turn the site into a brochure.</p>
+
+<p>The long guides are essays that cite the same computed figures. They explain how to read a sample size, what the jobs report pages are and are not measuring, and what the Monday after a down Friday count actually includes. If a guide and a question page disagree, the question page's table is the source, and the guide should be treated as wrong until it is rebuilt.</p>
+
+<h2>What the site will not do</h2>
+<p>It will not tell you what to buy or sell. It will not dress a backtest as a personal plan. It will not hide a sample of twelve sessions behind a confident adjective. It will not use a price source whose licence forbids showing the work on a public site. That last rule is why the pages use Thrift Savings Plan share prices, a U.S. government series, instead of a commercial market data feed. The consequence is honest and visible: there is no SPY trade print, no opening auction, and no leveraged ETF history. The questions are asked of the funds the government actually publishes.</p>
+
+<p>It will also not pretend a p-value is a verdict. Welch's test, a bootstrap, and a binomial test are reported because "different from ordinary sessions" should be a calculation. They assume more independence than daily returns really have, and the five session windows overlap, so the pages say when a p-value is flattering itself. A p-value above 0.10 is called noisy. A sample under 30 is called small. A wide confidence interval is called wide. Those words are there so a skimming reader still gets the caveat.</p>
+
+<h2>How the record stays current</h2>
+<p>A scheduled job refreshes the government price file and the official calendars, recomputes every question, and rebuilds the site. The date on each page is the last session in the file, not a claim that the prose was retyped by hand that morning. Calendar corrections, when the Bureau of Labor Statistics moves a release after a shutdown for example, are applied from the Bureau's own revision notice. If a download comes back truncated, the job refuses to overwrite a good file with a short one.</p>
+
+<p>Corrections and questions go through the contact form. There is no public mailbox on the site. If a date is wrong, the useful report is the session, the question page, and what the official source says instead. The editorial policy next to this page is the longer version of how a fix gets made.</p>
+
+<p>Hypothetical historical results, not investment advice. That line is on every result and in the footer because it is the whole boundary of the project. The counts are real. They are counts of the past.</p>

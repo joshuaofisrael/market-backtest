@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kicker">Historical event studies</p>
+      <h1>Ask one market question. Read the count.</h1>
+      <p class="lede">{{ brand }} measures a specific situation against ordinary sessions: a down Friday, a jobs report morning, a Fed decision, a holiday. Each page shows how many times it happened, what the average did, and how fragile that average is.</p>
+      <p>The series is the daily share price of the federal Thrift Savings Plan funds, published by the U.S. government and free to republish. It is a total return net asset value, not the traded price of SPY or any other ETF, and it has no opening print. That limit is stated on every page that it touches.</p>
+      <div class="hero-actions">
+        <a class="button" href="/questions/spy-monday-after-down-friday/">Monday after a down Friday</a>
+        <a class="button button-ghost" href="/questions/spy-jobs-day/">Jobs report days</a>
+        <a class="button button-ghost" href="/builder/">Build your own</a>
+      </div>
+    </div>
+    <figure class="image-slot hero-art" data-slot="hero">
+      {% if slots.hero %}
+      <img src="/images/hero.webp" alt="Wide view of a trading day, prepared for an AI-generated photograph">
+      {% endif %}
+      <div class="slot-art" aria-hidden="true">
+        <svg viewBox="0 0 520 360" class="hero-svg">
+          <rect width="520" height="360" rx="24" fill="#14202e"/>
+          <rect x="28" y="28" width="464" height="304" rx="16" fill="#1c2c40"/>
+          <text x="48" y="68" fill="#d7c4a3" font-size="14" font-family="Georgia, serif">Friday close to Monday close</text>
+          <path d="M48 250 C90 250 100 140 150 140 C190 140 200 230 250 210 C300 190 320 90 380 100 C420 106 440 160 472 150" fill="none" stroke="#7dcec6" stroke-width="3"/>
+          <circle cx="150" cy="140" r="7" fill="#e07a5f"/>
+          <circle cx="380" cy="100" r="7" fill="#f2cc8f"/>
+          <text x="48" y="300" fill="#f4efe6" font-size="13" font-family="Georgia, serif">Sample on the page. Baseline beside it.</text>
+        </svg>
+      </div>
+      <figcaption class="ai-caption">AI-generated image</figcaption>
+    </figure>
+  </div>
+</section>
+<section class="wrap featured">
+  <h2>Start with the two questions people actually argue about</h2>
+  <div class="feature-grid">
+    <article class="feature-card">
+      <p class="kicker">Weekend</p>
+      <h3><a href="/questions/{{ featured.slug }}/">{{ featured.title }}</a></h3>
+      <p>{{ featured.answer }}</p>
+      <p class="meta">n = {{ featured.n }} · average {{ featured.mean }}</p>
+    </article>
+    <article class="feature-card">
+      <p class="kicker">A stricter Friday</p>
+      <h3><a href="/questions/{{ featured_1.slug }}/">{{ featured_1.title }}</a></h3>
+      <p>{{ featured_1.answer }}</p>
+      <p class="meta">n = {{ featured_1.n }} · average {{ featured_1.mean }}</p>
+    </article>
+    <article class="feature-card">
+      <p class="kicker">Calendar</p>
+      <h3><a href="/questions/{{ featured_jobs.slug }}/">{{ featured_jobs.title }}</a></h3>
+      <p>{{ featured_jobs.answer }}</p>
+      <p class="meta">n = {{ featured_jobs.n }} · average {{ featured_jobs.mean }}</p>
+    </article>
+  </div>
+</section>
+<section class="wrap prose home-prose">
+  <h2>What you are looking at</h2>
+  <p>A page here is an event study. The condition is the situation (Friday finished down, or the Bureau of Labor Statistics released the Employment Situation that morning). The window is the move being measured (the next close, or the release day itself). The instrument is one fund. The baseline is every session in the same years, measured with the same window and no extra filter.</p>
+  <p>The useful number is not the average alone. It is the average next to the sample size, the median, the share of sessions that finished up, the ugly tail, and a test against the baseline. A result with fewer than 30 sessions, a p-value above 0.10, or a wide confidence interval is marked in plain language. Those flags mean the page is describing a thin or noisy slice, not a law of markets.</p>
+  <p>Nothing on the site is a personal recommendation. The footer on every page says the same thing the tables do: hypothetical historical results, not investment advice. If you want the longer version of how to read a page, start with the guide on sample size, then the jobs report guide and the down Friday guide.</p>
+</section>
+<section class="wrap" id="questions">
+  <h2>All precomputed questions</h2>
+  {% for group in groups %}
+  <h3>{{ group.label }}</h3>
+  <ul class="q-list">
+    {% for card in group.cards %}
+    <li>
+      <a href="/questions/{{ card.slug }}/">{{ card.title }}</a>
+      <span class="meta">n = {{ card.n }} · {{ card.mean }}{% if card.small %} · small sample{% elif card.noisy %} · noisy{% endif %}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+<section class="wrap guide-row">
+  <h2>Guides</h2>
+  <ul class="q-list">
+    {% for guide in guides %}
+    <li><a href="/guides/{{ guide.slug }}/">{{ guide.title }}</a><span class="meta">{{ guide.description }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

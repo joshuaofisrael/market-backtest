@@ -1,0 +1,38 @@
+<p>Use this form for corrections, questions about a page, and notices that belong with the site. Do not send account numbers, passwords, or anything you would not want stored in a message. The form posts to an endpoint configured for the site. Until that endpoint is set, the form explains that it is not connected, and it does not reveal an email address because none is published here.</p>
+
+<form id="contact-form" class="contact-form" method="post" action="{{ cfg.contact_endpoint or '' }}">
+  <div class="hp" aria-hidden="true">
+    <label for="company_website">Company website</label>
+    <input id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+  </div>
+  <label>Name <input name="name" autocomplete="name" required></label>
+  <label>Your email, if you want a reply <input name="email" type="email" autocomplete="email"></label>
+  <label>Message <textarea name="message" rows="6" required></textarea></label>
+  <div class="cf-turnstile" data-sitekey="{{ cfg.turnstile_site_key }}"></div>
+  <button class="button" type="submit">Send</button>
+  <p id="contact-status" class="meta" role="status"></p>
+</form>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+(function () {
+  var form = document.getElementById("contact-form");
+  var status = document.getElementById("contact-status");
+  var started = Date.now();
+  form.addEventListener("submit", function (event) {
+    var honey = document.getElementById("company_website");
+    if (honey && honey.value) {
+      event.preventDefault();
+      return;
+    }
+    if (Date.now() - started < 2000) {
+      event.preventDefault();
+      status.textContent = "Please wait a moment and try again.";
+      return;
+    }
+    if (!form.getAttribute("action")) {
+      event.preventDefault();
+      status.textContent = "The contact form endpoint is not configured yet.";
+    }
+  });
+})();
+</script>

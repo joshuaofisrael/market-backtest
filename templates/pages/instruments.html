@@ -1,0 +1,19 @@
+<p>The prices on {{ brand }} are daily share prices of funds in the Thrift Savings Plan, published by the U.S. government in a public file. United States government works are not copyrighted. The file is the agency's own net asset value for each fund, one price per business day, beginning May 31, 2003 in the daily history used here. We republish the derived statistics and, for the in browser builder, the share price series itself, with attribution to tsp.gov.</p>
+
+<h2>What each fund is</h2>
+<p><strong>C Fund, labeled S&P 500.</strong> The government's large cap U.S. stock fund, tracking the S&P 500. This is the series behind the Monday and jobs report pages that talk about the S&P 500. It is a fund valuation, not the market price of the SPY exchange traded fund. Dividends are in the share price, because the fund does not distribute them as a separate cash payment. Expenses are in the share price too.</p>
+<p><strong>S Fund, labeled U.S. small and mid caps.</strong> Stocks in the United States that are outside the S&P 500. It is not the IWM exchange traded fund.</p>
+<p><strong>I Fund, labeled international stocks.</strong> The government's international stock fund. The series is the fund's own share price.</p>
+<p><strong>F Fund, labeled U.S. bonds.</strong> A broad investment grade U.S. bond fund, included so stock results on Fed days and jobs days have a bond comparison. It is not a bond ETF market price.</p>
+
+<h2>What is not in the file</h2>
+<p>There is no open, high, or low. Close to close is the whole move from one valuation to the next. A Monday page therefore cannot tell you how much of the move was the opening gap. A jobs report page cannot tell you the open to close path after 9:30. The engine has those windows, and the test suite checks them on a synthetic series that does have opens. Selecting them in the builder for these funds returns an explanation instead of a made up number.</p>
+
+<p>Leveraged and inverse ETFs are not here. Sector ETFs are not here. Building them by multiplying the C Fund's daily return would invent a product, including fees and path dependence the file does not contain. They can be added later only with a price source whose licence allows a public site to show the history. That choice is documented in DATA_LICENSE.md in the project repository, including the paid display licences that were not used.</p>
+
+<p>Company earnings dates are not in the calendar. A clean public source for them is the SEC EDGAR record of Form 8-K filings. That calendar is not built yet. It is not filled with a commercial earnings feed in the meantime.</p>
+
+<h2>Calendars</h2>
+<p>Jobs report dates and CPI dates come from the Bureau of Labor Statistics annual release schedules, starting in 1997, with the Bureau's own notes when a shutdown moved or canceled a release. FOMC dates are decision days taken from Federal Reserve statement links and the current meeting calendar. Coverage of statement links is solid from 2000 onward, which covers the price history that starts in 2003. Earlier Fed pages in the 1990s do not expose the same links, so those years are sparse or absent rather than guessed. NYSE holidays are full day closures from 1990, including special closures such as September 2001, and they are checked against the exchange session list where that list is available. Early closes, such as the session before some July 4 holidays, remain sessions. They are not treated as holidays.</p>
+
+<p>The builder and the precomputed pages use these calendars the same way. "The session before a holiday" means the last session strictly before the holiday date, which is a Friday when the holiday is a Monday, not the calendar day before.</p>

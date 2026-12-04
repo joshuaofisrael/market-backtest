@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block og_type %}article{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": guide.title,
+  "description": guide.description,
+  "url": canonical,
+  "dateModified": built,
+  "author": {"@type": "Organization", "name": brand, "url": cfg.site_url},
+  "publisher": {"@type": "Organization", "name": brand, "url": cfg.site_url}
+} | tojson | safe }}</script>
+{% endblock %}
+{% block content %}
+<article class="wrap prose">
+  <p class="kicker">Guide</p>
+  <h1>{{ guide.title }}</h1>
+  <figure class="image-slot guide-art" data-slot="{{ guide.slot }}">
+    {% if slots.guides[guide.slug] %}
+    <img src="/images/guides/{{ guide.slug }}.webp" alt="">
+    {% endif %}
+    <div class="slot-art" aria-hidden="true">
+      <svg viewBox="0 0 800 220" class="guide-svg">
+        <rect width="800" height="220" rx="16" fill="#14202e"/>
+        <path d="M40 160 C120 160 140 60 220 70 C300 80 320 150 400 130 C480 110 520 40 620 55 C700 66 740 120 760 100" fill="none" stroke="#7dcec6" stroke-width="3"/>
+        <circle cx="220" cy="70" r="6" fill="#e07a5f"/>
+        <circle cx="620" cy="55" r="6" fill="#f2cc8f"/>
+      </svg>
+    </div>
+    <figcaption class="ai-caption">AI-generated image</figcaption>
+  </figure>
+  {{ body | safe }}
+  <p class="disclaimer box">{{ cfg.disclaimer_short }}</p>
+</article>
+{% endblock %}

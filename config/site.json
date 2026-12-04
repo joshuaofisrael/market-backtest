@@ -1,0 +1,14 @@
+{
+  "brand": "Market Backtest",
+  "tagline": "One market question at a time, answered with the historical count.",
+  "site_url": "https://market-backtest.pages.dev",
+  "cloudflare_pages_project": "market-backtest",
+  "ga4_measurement_id": "G-XXXXXXXXXX",
+  "cloudflare_analytics_token": "cf_beacon_token_placeholder",
+  "turnstile_site_key": "1x00000000000000000000AA",
+  "contact_endpoint": "",
+  "indexnow_key": "",
+  "postal_address": "5640 W Maple Rd, Ste 101, West Bloomfield, MI 48322",
+  "governing_law": "Florida",
+  "disclaimer_short": "Hypothetical historical results, not investment advice."
+}
