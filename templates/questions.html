@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="wrap">
+  <h1>Questions</h1>
+  <p class="lede">Each link is one historical count. The sample size is the first thing on the page, and a small or noisy result says so before the chart.</p>
+  {% for group in groups %}
+  <h2>{{ group.label }}</h2>
+  <ul class="q-list">
+    {% for card in group.cards %}
+    <li>
+      <a href="/questions/{{ card.slug }}/">{{ card.title }}</a>
+      <span class="meta">{{ card.answer }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  {% endfor %}
+</section>
+{% endblock %}

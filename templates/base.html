@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ canonical }}">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ canonical }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:site_name" content="{{ brand }}">
+  <meta property="og:image" content="{{ cfg.site_url }}/static/og.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="{{ brand }}" href="/feed.xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/site.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id={{ cfg.ga4_measurement_id }}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', '{{ cfg.ga4_measurement_id }}');
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"{{ cfg.cloudflare_analytics_token }}"}'></script>
+  {% block jsonld %}
+  <script type="application/ld+json">{{ {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": title,
+    "description": description,
+    "url": canonical,
+    "isPartOf": {"@type": "WebSite", "name": brand, "url": cfg.site_url},
+    "publisher": {"@type": "Organization", "name": brand, "url": cfg.site_url},
+    "author": {"@type": "Organization", "name": brand, "url": cfg.site_url}
+  } | tojson | safe }}</script>
+  {% endblock %}
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="wordmark" href="/">
+        <svg viewBox="0 0 36 36" aria-hidden="true" class="mark">
+          <rect width="36" height="36" rx="8" fill="#0e5e5b"/>
+          <path d="M6 24 L12 18 L17 22 L24 10 L30 14" fill="none" stroke="#f4efe6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>{{ brand }}</span>
+      </a>
+      <nav class="desk-nav" aria-label="Primary">
+        {% for href, label in nav %}
+        <a href="{{ href }}" {% if path == href %}aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <details class="mobile-nav">
+        <summary>Menu</summary>
+        <nav aria-label="Mobile">
+          {% for href, label in nav %}
+          <a href="{{ href }}">{{ label }}</a>
+          {% endfor %}
+        </nav>
+      </details>
+    </div>
+  </header>
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="disclaimer">{{ cfg.disclaimer_short }}</p>
+      <p class="fine">Prices through {{ data_through }}. Counts describe the past. They are not a forecast and not a recommendation.</p>
+      <nav aria-label="Footer">
+        {% for href, label in footer_links %}
+        <a href="{{ href }}">{{ label }}</a>
+        {% endfor %}
+        <a href="/feed.xml">RSS</a>
+        <a href="/llms.txt">llms.txt</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

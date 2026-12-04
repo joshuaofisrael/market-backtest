@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block og_type %}article{% endblock %}
+{% block jsonld %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": title,
+  "description": description,
+  "url": canonical,
+  "dateModified": built,
+  "author": {"@type": "Organization", "name": brand, "url": cfg.site_url},
+  "publisher": {"@type": "Organization", "name": brand, "url": cfg.site_url},
+  "mainEntityOfPage": canonical
+} | tojson | safe }}</script>
+{% endblock %}
+{% block content %}
+<article class="wrap question">
+  <p class="kicker">{{ card.category_label }} · {{ instrument.short }}</p>
+  <h1>{{ study.study.title }}</h1>
+  <p class="answer">{{ story.answer }}</p>
+  <p class="sample-flag">Sample size <strong>{{ event.n }}</strong> matching sessions{% if study.small %}, marked small because it is under 30{% endif %}{% if study.noisy and not study.small %}, marked noisy against the baseline{% endif %}.</p>
+  {% for note in story.warnings %}
+  <p class="warning">{{ note }}</p>
+  {% endfor %}
+  <p class="disclaimer box">{{ cfg.disclaimer_short }} Past results are a description of sessions that already happened. They are not a prediction and not advice to buy or sell anything.</p>
+
+  <h2>The numbers</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>Matching sessions compared with every session in the same date range.</caption>
+      <thead>
+        <tr>
+          <th scope="col">Measure</th>
+          <th scope="col">This situation</th>
+          <th scope="col">Baseline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Sessions</th><td>{{ event.n }}</td><td>{{ baseline.n }}</td></tr>
+        <tr><th scope="row">Average</th><td>{{ pct(event.mean) }}</td><td>{{ pct(baseline.mean) }}</td></tr>
+        <tr><th scope="row">Median</th><td>{{ pct(event.median) }}</td><td>{{ pct(baseline.median) }}</td></tr>
+        <tr><th scope="row">Share up</th><td>{{ (event.pct_up * 100)|round(1) }}%</td><td>{{ (baseline.pct_up * 100)|round(1) }}%</td></tr>
+        <tr><th scope="row">5th percentile</th><td>{{ pct(event.p05) }}</td><td>{{ pct(baseline.p05) }}</td></tr>
+        <tr><th scope="row">95th percentile</th><td>{{ pct(event.p95) }}</td><td>{{ pct(baseline.p95) }}</td></tr>
+        <tr><th scope="row">Standard deviation</th><td>{{ pct(event.std) }}</td><td>{{ pct(baseline.std) }}</td></tr>
+        <tr><th scope="row">Worst</th><td>{{ pct(event.worst) }}</td><td>{{ pct(baseline.min) }}</td></tr>
+        <tr><th scope="row">Best</th><td>{{ pct(event.best) }}</td><td>{{ pct(baseline.max) }}</td></tr>
+        <tr><th scope="row">95% interval for the average</th><td>{{ pct(event.ci_low) }} to {{ pct(event.ci_high) }}</td><td>{{ pct(baseline.ci_low) }} to {{ pct(baseline.ci_high) }}</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="meta">Welch p-value {{ pformat(tests.welch_p) }} (t = {{ signed(tests.welch_t) }}). Bootstrap p-value {{ pformat(tests.bootstrap_p) }}. Binomial p-value on the up share {{ pformat(tests.binomial_p) }}.</p>
+
+  <h2>Distribution</h2>
+  <p class="meta">Teal bars are above zero. Coral bars are below zero. The solid line is the matching average. The dashed line is the baseline average.</p>
+  {{ chart | safe }}
+
+  <h2>By period</h2>
+  <div class="table-scroll">
+    <table>
+      <caption>The same filter inside three periods.</caption>
+      <thead>
+        <tr><th scope="col">Period</th><th scope="col">Sessions</th><th scope="col">Average</th><th scope="col">Median</th><th scope="col">Share up</th></tr>
+      </thead>
+      <tbody>
+        {% for key in ["before_2008", "y2008_2019", "from_2020"] %}
+        {% set row = regimes[key] %}
+        <tr>
+          <th scope="row">{{ row.label }}</th>
+          <td>{{ row.n }}</td>
+          <td>{{ pct(row.mean) }}</td>
+          <td>{{ pct(row.median) }}</td>
+          <td>{{ pct(row.pct_up) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>What the result shows</h2>
+  {% for paragraph in story.paragraphs %}
+  <p>{{ paragraph }}</p>
+  {% endfor %}
+
+  <h2>How this page was filtered</h2>
+  <p>Instrument: {{ instrument.name }}. {{ instrument.blurb }}</p>
+  <p>Condition, combined with AND: {{ story.condition }}.</p>
+  <p>Window: {{ story.window }}.</p>
+  <p>History in this file runs from {{ study.series_start }} through {{ study.series_end }}. The baseline uses only the span between the first matching session and the last one.</p>
+
+  <h2>Matching dates</h2>
+  <p>{{ rows|length }} sessions matched. The value is the window result, not the move that qualified the day.</p>
+  <div class="date-scroll">
+    <table>
+      <caption>Every matching session.</caption>
+      <thead><tr><th scope="col">Session</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        {% for row in rows %}
+        <tr><td>{{ row.pretty }}</td><td>{{ row.value }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Methodology</h2>
+  <p>Share prices are the official daily file from the Thrift Savings Plan. One price per session is the fund's net asset value. A close to close return is the percent change in that price. There is no opening price, so a gap and an open to close return cannot be computed for these funds. Event dates come from the Bureau of Labor Statistics release schedule (Employment Situation and CPI), Federal Reserve statement days, and the NYSE full-day holiday list.</p>
+  <p>The baseline is unconditional: same window, same date range, no condition. Welch's test compares matching sessions with the other sessions in that range, so the two groups do not overlap. The bootstrap recenters the matching sample on the baseline average and asks how often a resampled average lands as far away as the one we observed. The binomial test asks whether the share of up sessions matches the baseline share. Flat sessions count as not up. Daily returns are weakly dependent, and five session windows overlap, so p-values are approximate.</p>
+  <p>A sample under 30 is flagged as small. A bootstrap or Welch p-value above 0.10 is flagged as noisy. A 95 percent confidence interval is flagged as wide when its half width is more than 0.50 percentage points for a one session window, or more than 1.00 percentage point for a five session window.</p>
+
+  {% if related %}
+  <h2>Related questions</h2>
+  <ul class="q-list">
+    {% for item in related %}
+    <li><a href="/questions/{{ item.slug }}/">{{ item.title }}</a><span class="meta">n = {{ item.n }} · {{ item.mean }}</span></li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</article>
+{% endblock %}

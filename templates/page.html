@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="wrap prose">
+  <h1>{{ page.title }}</h1>
+  {{ body | safe }}
+  {% if page.legal %}
+  <p class="legal-entity">© 2026 Joshua Israel Ventures LLC. All rights reserved. {{ brand }} is a trade name of Joshua Israel Ventures LLC, a Florida limited liability company.</p>
+  {% endif %}
+</article>
+{% endblock %}

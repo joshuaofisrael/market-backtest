@@ -1,0 +1,21 @@
+<p>This page is the editing rule for {{ brand }}. The pages are published by {{ brand }}. They are not a personal column, and they are not a recommendation.</p>
+
+<h2>Questions are defined before the average is known</h2>
+<p>A question is a record in the project: an instrument, a window, and a list of conditions. Adding one is a code change, described in the README, followed by a rebuild. The rebuild computes the result. It does not drop the question if the average is flat, if the p-value is large, or if the recent period disagrees with the older ones. Those are findings. Hiding them would be the bias the site is trying to avoid.</p>
+
+<p>The current set covers down Fridays and the Monday that follows, jobs report days and the sessions around them, CPI days, FOMC decision days, sessions around NYSE holidays, large up and down days, down streaks, and plain weekday averages. A new question has to be specific enough that a stranger could recompute it from the definition.</p>
+
+<h2>Numbers come from the pipeline</h2>
+<p>Every figure on a question page is computed from the price file and the calendars at build time. The surrounding sentences are assembled from that result: sample size, mean, median, up share, tails, the baseline, the three periods, and the extreme dates. The wording changes with the shape of the result so that a rebound, a continuation, a tie with the baseline, and a mean that disagrees with the median do not all read like the same paragraph. The guides cite the same packed figures. If you see a number, it was produced by the study, not typed in as a guess.</p>
+
+<p>We do not fill gaps with round numbers. There is no opening price, so there is no published open gap. There is no consensus forecast archive we are allowed to republish, so jobs days are not split into beats and misses. There is no leveraged ETF history in the public file, so there is no page that pretends to be TQQQ or UPRO.</p>
+
+<h2>Sources and corrections</h2>
+<p>Prices are the Thrift Savings Plan daily share price file. Employment Situation and CPI dates are taken from Bureau of Labor Statistics schedule pages, with the Bureau's lapse revisions applied when a release moved or was canceled. FOMC dates are statement days and scheduled decision days parsed from the Federal Reserve's historical pages and the current calendar. Holidays are full day NYSE closures, including special closures, and they are checked against the session calendar where that calendar has coverage.</p>
+
+<p>A correction is a change to a source file or to the definition, then a rebuild. The contact form is the way to send one. Useful notes include the page URL, the session date, and the official source that disagrees. Silent edits to a single sentence, without recomputing, are not how the numbers are maintained.</p>
+
+<h2>What we will not publish</h2>
+<p>Personalized advice, price targets, and "you should" instructions are out of scope. So are scraped commercial feeds whose terms forbid a public display. So are charts that imply an intraday path the data do not contain. Advertising, if it is added later, will be labeled, and it will not be allowed to choose which questions stay on the site. The advertising disclosure says the current state, which is that the site does not run ads.</p>
+
+<p>Small samples and noisy tests stay visible, with a plain language warning. That warning is part of the edit, not an optional caption.</p>

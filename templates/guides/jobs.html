@@ -1,0 +1,46 @@
+<p>The Employment Situation, still often called the jobs report or the nonfarm payrolls release, is published by the Bureau of Labor Statistics, usually at 8:30 a.m. Eastern. The date is not always the first Friday of the month. Shutdowns have moved it, and a Friday holiday sometimes pulls it to Thursday. This site uses the Bureau's own schedule pages, including the revised dates after the 2013 shutdown and the 2025 lapse in appropriations, rather than a homemade "first Friday" rule. A first Friday rule would have treated October 3, 2013 and October 3, 2025 as release days. They were not.</p>
+
+<p>The question people mean is usually "what does the stock market do that day?" On this site the measured day is the change in a fund's share price from the prior close to the release day close. Because the number is public before the cash open, that window already contains the jump into the valuation and the rest of the session. It is not an open to close chart. The file we are allowed to republish does not have an open. Pretending it did would be a made up series.</p>
+
+<h2>The S&P 500 on the release day</h2>
+<p>For the C Fund, which tracks the S&P 500, the release day average is {{ S['spy-jobs-day'].mean }} across {{ S['spy-jobs-day'].n }} releases, from {{ S['spy-jobs-day'].start }} through {{ S['spy-jobs-day'].end }}. The median is {{ S['spy-jobs-day'].median }}. The share of release days that finished up is {{ S['spy-jobs-day'].up }}. Ordinary sessions over the same span averaged {{ S['spy-jobs-day'].base_mean }}, with {{ S['spy-jobs-day'].base_up }} of them up. The 5th percentile of release days is {{ S['spy-jobs-day'].p05 }} and the 95th is {{ S['spy-jobs-day'].p95 }}. The standard deviation is {{ S['spy-jobs-day'].std }}.</p>
+
+<p>{{ S['spy-jobs-day'].answer }}</p>
+<p>{{ S['spy-jobs-day'].baseline_note }}</p>
+<p>{{ S['spy-jobs-day'].tail_note }}</p>
+
+<p>Those sentences are the study. A common retelling is that jobs day is a coin flip with a fat tail, or that it is a reliably strong day, or that it is a reliably weak day. The table is allowed to support one of those retellings only to the extent the average, the median, the up share, and the baseline actually line up. If the average is close to the baseline and the p-values are {{ S['spy-jobs-day'].welch }} (Welch), {{ S['spy-jobs-day'].boot }} (bootstrap), and {{ S['spy-jobs-day'].binom }} (binomial on the up share), the honest summary is that release days have not separated cleanly from ordinary sessions in this sample. If the p-values are small, the honest summary is still historical: the past sample differs from ordinary sessions under the test's assumptions. It is not a script for the next first Friday.</p>
+
+<h2>The day before, and the day after</h2>
+<p>The session before the release is a different question. People sometimes treat it as a positioning day. In this file that session, for the S&P 500 fund, averages {{ S['spy-day-before-jobs'].mean }} across {{ S['spy-day-before-jobs'].n }} sessions, with a median of {{ S['spy-day-before-jobs'].median }} and {{ S['spy-day-before-jobs'].up }} up. The baseline average is {{ S['spy-day-before-jobs'].base_mean }}. Welch's p-value is {{ S['spy-day-before-jobs'].welch }} and the bootstrap p-value is {{ S['spy-day-before-jobs'].boot }}.</p>
+
+<p>{{ S['spy-day-before-jobs'].regime_note }}</p>
+
+<p>The session after the release is the hangover question, or the "now that the number is known, what does the next day do" question. That average is {{ S['spy-day-after-jobs'].mean }} across {{ S['spy-day-after-jobs'].n }} sessions, median {{ S['spy-day-after-jobs'].median }}, {{ S['spy-day-after-jobs'].up }} up, against a baseline of {{ S['spy-day-after-jobs'].base_mean }}. The bootstrap p-value is {{ S['spy-day-after-jobs'].boot }}. If this row is noisy, that is useful information. It means the day after has not earned a proverb.</p>
+
+<p>The five sessions after the release are a third cut, and a weaker one statistically, because the windows overlap. The average move from the release close to the close five sessions later is {{ S['spy-week-after-jobs'].mean }} across {{ S['spy-week-after-jobs'].n }} releases. The page for that question says the p-value is too optimistic. Use the average and the percentile range. Do not promote the p-value.</p>
+
+<h2>The same morning in other markets</h2>
+<p>A jobs report is a U.S. macro event, so it is fair to ask whether smaller U.S. stocks, international stocks, and bonds show a different full day. They often will, and a single S&P 500 average should not be asked to stand in for all of them.</p>
+
+<p>U.S. small and mid caps, the S Fund, average {{ S['smallcap-jobs-day'].mean }} on release days ({{ S['smallcap-jobs-day'].n }} sessions, {{ S['smallcap-jobs-day'].up }} up), against {{ S['smallcap-jobs-day'].base_mean }} ordinarily. The bootstrap p-value is {{ S['smallcap-jobs-day'].boot }}. The tails run from {{ S['smallcap-jobs-day'].p05 }} to {{ S['smallcap-jobs-day'].p95 }}.</p>
+
+<p>International stocks, the I Fund, average {{ S['intl-jobs-day'].mean }} ({{ S['intl-jobs-day'].n }} sessions, {{ S['intl-jobs-day'].up }} up) against {{ S['intl-jobs-day'].base_mean }}. Part of that move can be the overlap of U.S. news with other markets' calendars, and the fund's own valuation. It is not a pure "foreign stocks heard the payroll number at 8:30" series. The bootstrap p-value is {{ S['intl-jobs-day'].boot }}.</p>
+
+<p>U.S. bonds, the F Fund, average {{ S['bonds-jobs-day'].mean }} on the same days ({{ S['bonds-jobs-day'].n }} sessions, {{ S['bonds-jobs-day'].up }} up), against {{ S['bonds-jobs-day'].base_mean }}. Bonds are in the study because a stock story about jobs day that ignores the bond move is half a story. A hot payroll print and a cool one do not have to push stocks and bonds the same way, and this page does not split hot from cool. The pooled bond average is {{ S['bonds-jobs-day'].mean }}, the median is {{ S['bonds-jobs-day'].median }}, and the bootstrap p-value is {{ S['bonds-jobs-day'].boot }}.</p>
+
+<h2>The periods do not have to agree</h2>
+<p>Before 2008 the S&P 500 release day average is {{ S['spy-jobs-day'].before_mean }} on {{ S['spy-jobs-day'].before_n }} releases. From 2008 through 2019 it is {{ S['spy-jobs-day'].mid_mean }} on {{ S['spy-jobs-day'].mid_n }} releases. From 2020 onward it is {{ S['spy-jobs-day'].recent_mean }} on {{ S['spy-jobs-day'].recent_n }} releases. The file's daily history starts in 2003, so "before 2008" is a short early slice, not the 1990s. If that slice is under 30 releases it is marked small on the question page, and it should be read as a sketch.</p>
+
+<p>{{ S['spy-jobs-day'].regime_note }}</p>
+
+<p>A sign that flips across those three rows is the result. It means any sentence that starts with "jobs days always" is already false inside this sample. A sign that agrees, with a size that changes, is a milder claim: the direction has been similar and the magnitude has not. Either way the recent row is the one a reader will overweight, and it is also the smallest of the long samples. Overweighting it is how a proverb gets born from a few years.</p>
+
+<h2>What the jobs pages leave out on purpose</h2>
+<p>They do not score the surprise. A release that matches the median forecast and a release that misses by a wide margin are in the same average. Building a surprise series would require a forecast archive with a licence that allows a public site to keep it. We do not have that archive, and we will not fill the hole with round numbers. The study is unconditional on the news, which is a real limit, and it is why a flat average can hide a market that rallies on weak news and sells off on strong news in equal size.</p>
+
+<p>They do not separate payrolls, the unemployment rate, and average hourly earnings. The Bureau publishes them together. The condition is "this was the release day," not "payrolls beat by 100,000."</p>
+
+<p>They do not tell you whether to fade the open. There is no open in the file. Anyone selling an open to close jobs day statistic built from this file would be inventing the open. The close to close figure is the one the pages stand behind, and the worst release day in the S&P 500 sample was {{ S['spy-jobs-day'].worst }} on {{ S['spy-jobs-day'].worst_date }}. That date belongs in the summary next to the average. The best was {{ S['spy-jobs-day'].best }} on {{ S['spy-jobs-day'].best_date }}.</p>
+
+<p>They also do not say the next report will resemble the mean. The confidence interval on the release day average is {{ S['spy-jobs-day'].ci_low }} to {{ S['spy-jobs-day'].ci_high }}. That interval is about the average of past release days. The next session can sit anywhere in the histogram, including the tails, and the histogram is the right picture of that. Hypothetical historical results, not investment advice, is not a footer decoration on these pages. It is the limit of what a calendar study is.</p>
