@@ -1,6 +1,7 @@
 """The browser engine matches the Python engine on a synthetic series."""
 
 import json
+import os
 import subprocess
 from datetime import date
 from pathlib import Path
@@ -43,7 +44,7 @@ def test_browser_engine_matches_python_counts_and_mean():
         "calendars": {"nfp": ["2024-01-05"], "cpi": [], "fomc": [], "holiday": []},
     }
     script = r"""
-const engine = require("./static/engine.js");
+const engine = require(process.env.ENGINE_PATH);
 const fs = require("fs");
 const payload = JSON.parse(fs.readFileSync(0, "utf8"));
 const result = engine.runStudy(payload.series, payload.calendars, payload.spec);
@@ -60,6 +61,7 @@ process.stdout.write(JSON.stringify({
         capture_output=True,
         check=True,
         cwd=ROOT,
+        env={**os.environ, "ENGINE_PATH": str(ROOT / "static" / "engine.js")},
     )
     js = json.loads(proc.stdout)
     assert js["dates"] == [d.isoformat() for d in py.anchors]
@@ -69,11 +71,18 @@ process.stdout.write(JSON.stringify({
 
 def test_welch_p_is_close_to_scipy():
     script = r"""
-const engine = require("./static/engine.js");
+const engine = require(process.env.ENGINE_PATH);
 const w = engine.welch([10,11,12,13,14],[0,1,2,3,4]);
 process.stdout.write(JSON.stringify(w));
 """
-    proc = subprocess.run(["node", "-e", script], text=True, capture_output=True, check=True, cwd=ROOT)
+    proc = subprocess.run(
+        ["node", "-e", script],
+        text=True,
+        capture_output=True,
+        check=True,
+        cwd=ROOT,
+        env={**os.environ, "ENGINE_PATH": str(ROOT / "static" / "engine.js")},
+    )
     js = json.loads(proc.stdout)
     from pipeline.stats import welch_ttest
     py = welch_ttest([10, 11, 12, 13, 14], [0, 1, 2, 3, 4])
